@@ -205,7 +205,7 @@ export function useMessages(conversationId: string | null, conversationChannel?:
           }
 
           // Get channel from message metadata or fall back to conversation channel
-          const messageChannel = (msg.metadata?.source as string) || conversationChannel || undefined
+          const messageChannel = ((msg.metadata as Record<string, unknown>)?.source as string) || conversationChannel || undefined
 
           return {
             id: msg.id,
